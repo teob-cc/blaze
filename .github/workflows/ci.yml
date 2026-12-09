@@ -31,7 +31,7 @@ jobs:
         os: [self-hosted]
         scala: [3, 2.13]
         java: [temurin@8]
-    runs-on: [ "${{ matrix.os }}", test-public ]
+    runs-on: [ "${{ matrix.os }}", teob-cc-public ]
     timeout-minutes: 60
     steps:
       - name: Checkout current branch (full)
@@ -107,7 +107,7 @@ jobs:
       matrix:
         os: [self-hosted]
         java: [temurin@8]
-    runs-on: [ "${{ matrix.os }}", test-public ]
+    runs-on: [ "${{ matrix.os }}", teob-cc-public ]
     steps:
       - name: Checkout current branch (full)
         uses: actions/checkout@v6
@@ -181,7 +181,7 @@ jobs:
       matrix:
         os: [self-hosted]
         java: [temurin@8]
-    runs-on: [ "${{ matrix.os }}", test-public ]
+    runs-on: [ "${{ matrix.os }}", teob-cc-public ]
     steps:
       - name: Checkout current branch (full)
         uses: actions/checkout@v6
@@ -216,7 +216,7 @@ jobs:
       matrix:
         os: [self-hosted]
         java: [temurin@17]
-    runs-on: [ "${{ matrix.os }}", test-public ]
+    runs-on: [ "${{ matrix.os }}", teob-cc-public ]
     steps:
       - name: Checkout current branch (fast)
         uses: actions/checkout@v6

@@ -4,12 +4,12 @@
 // (instead of hardcoding it) keeps later Scala bumps from build.sbt. teob.sbt loads after build.sbt.
 ThisBuild / crossScalaVersions ~= (_.filterNot(_.startsWith("2.12.")))
 
-// Every CI job runs on teob-cc's own runners, never on GitHub-hosted ones: the "test-public"
+// Every CI job runs on teob-cc's own runners, never on GitHub-hosted ones: the "teob-cc-public"
 // pool (amd64 Linux, JDK 25 image; setup-java still installs the JDK each job asks for).
 // sbt-github-actions renders runs-on as [ "${{ matrix.os }}", <extra labels> ], so the matrix
 // "os" is the "self-hosted" label. The publish and added jobs (dependency submission, steward
 // validation) get the same labels; their default OS would otherwise be ubuntu-22.04.
-val TeobRunnerLabels = List("self-hosted", "test-public")
+val TeobRunnerLabels = List("self-hosted", "teob-cc-public")
 ThisBuild / githubWorkflowOSes := TeobRunnerLabels.take(1)
 ThisBuild / githubWorkflowGeneratedCI ~= (_.map { job =>
   job
