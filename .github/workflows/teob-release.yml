@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   release:
-    runs-on: [self-hosted, test-public]
+    runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
       TEOB_VERSION: ${{ inputs.version }}
